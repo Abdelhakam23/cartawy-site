@@ -399,6 +399,19 @@ details[open]::details-content{block-size:auto}
 .order{margin:14px 24px 20px}
 .note{bottom:-78px}
 @media(max-width:560px){#hd.scrolled nav{height:64px}#hd.scrolled .lg{height:46px}.pc .im{aspect-ratio:1/.7}.order{margin:12px 14px 14px}}
+
+/* language + modes boxes */
+.lang{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.lang span{border:1px solid #3a6a55;border-radius:999px;padding:6px 18px;font-size:15px;font-weight:600;color:var(--iv);background:rgba(255,255,255,.04)}
+.lang span.en,.lang em.en{font-family:"Cormorant Garamond",serif;font-size:18px;font-style:normal;letter-spacing:.04em}
+.lang span:nth-child(3){background:var(--t);border-color:var(--t)}
+.modes{display:flex;gap:12px;margin-top:18px}
+.modes>div{flex:1;height:72px;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;border:1px solid #e0d6bf}
+.modes .ml{background:#fbf8f1}.modes .md{background:var(--g);border-color:var(--g)}
+.modes i{display:block;height:8px;border-radius:5px;background:#e3d3b0;width:70%}
+.modes i+i{width:45%;background:#d8cfba}
+.modes .md i{background:#2f6a53}.modes .md i+i{background:#24503f}
+.modes b{display:block;width:34px;height:12px;border-radius:7px;background:var(--t);margin-top:auto}
 </style>
 </head>
 <body>
@@ -437,14 +450,14 @@ details[open]::details-content{block-size:auto}
 
 <div class="hero">
  <div>
-  <div class="eyebrow">مواقع للمشاريع الصغيرة بالعربي</div>
+  <div class="eyebrow">مواقع للمشاريع الصغيرة</div>
   <h1>كل منتجاتك في <span>موقع واحد</span> مرتب باسمك</h1>
   <p class="lead">لو بتبيع على فيسبوك أو إنستجرام أو واتساب، بنجمع منتجاتك كلها في موقع واحد شكله يشبهك، والعميل يختار والطلب يوصلك جاهز على واتساب.</p>
   <div class="cta"><a class="btn t" href="#contact"><svg><use href="#wa"/></svg>كلمنا على واتساب</a><a class="btn o" href="#prices">شوف الباقات</a></div>
   <div class="pts">
    <div class="pt"><i><svg><use href="#grid"/></svg></i>كل منتجاتك في مكان واحد</div>
    <div class="pt"><i><svg><use href="#wa"/></svg></i>الطلب يوصل على واتساب</div>
-   <div class="pt"><i><svg><use href="#globe"/></svg></i>الموقع كله بالعربي</div>
+   <div class="pt"><i><svg><use href="#globe"/></svg></i>بأي لغة تختارها</div>
   </div>
  </div>
  <div class="vis">
@@ -542,6 +555,10 @@ details[open]::details-content{block-size:auto}
    <div class="chat"><span>أهلا، عايز أطلب شنطة جلد وشمعة معطرة</span><span>تمام، هنأكد معاك الطلب</span><span>عايز أعرف ميعاد الاستلام</span><span>هنكلمك ونتفق</span></div></div>
   <div class="bx w2 tc"><h3>ألوان مشروعك</h3><p>بناخد ألوان اللوجو بتاعك ونبني عليها الموقع كله.</p>
    <div class="sw"><i style="background:#f1ebdf"></i><i style="background:#12372a"></i><i style="background:#c8553d"></i><i style="background:#b79a58"></i></div></div>
+  <div class="bx w2"><h3>اللغة اللي تختارها</h3><p>الموقع ممكن يتبني بالعربي أو الإنجليزي أو الاتنين مع بعض.</p>
+   <div class="lang"><span>عربي</span><span class="en">English</span><span>عربي + <em class="en">EN</em></span></div></div>
+  <div class="bx w2 cr"><h3>وضع فاتح وغامق</h3><p>العميل يقدر يبدل بين الشكل الفاتح والغامق (Light / Dark).</p>
+   <div class="modes"><div class="ml"><i></i><i></i><b></b></div><div class="md"><i></i><i></i><b></b></div></div></div>
   <div class="bx w2"><h3>موبايل الأول</h3><p>الموقع بيتصمم على شاشة الموبايل وبعدين الكمبيوتر.</p>
    <div class="dev"><div><i></i><i></i></div><div><i></i></div></div></div>
  </div>
@@ -551,11 +568,11 @@ details[open]::details-content{block-size:auto}
  <div class="sh c"><span class="tag">أسعار مبدئية</span><h2>اختار اللي يناسب حجم شغلك</h2><p>دي أسعار مبدئية للتوضيح. السعر النهائي بنتفق عليه حسب حجم شغلك، ومن غير التزام لحد ما توافق.</p></div>
  <div class="tiers">
   <div class="tier"><h3>بداية</h3><div class="pr">1000<small>جنيه</small></div><div class="for">لمشروع بيبدأ أونلاين</div>
-   <ul><li>حتى 30 منتج</li><li>الطلب على واتساب</li><li>تصميم بألوان مشروعك</li><li>تعديل واحد بعد التسليم</li></ul><a class="btn o" href="#contact">اسأل عن بداية</a></div>
+   <ul><li>حتى 30 منتج</li><li>الطلب على واتساب</li><li>تصميم بألوان مشروعك</li><li>تعديل واحد بعد التسليم</li><li>عربي أو إنجليزي أو الاتنين</li><li>وضع فاتح وغامق</li></ul><a class="btn o" href="#contact">اسأل عن بداية</a></div>
   <div class="tier hot"><span class="flag">الأنسب لأغلب المشاريع</span><h3>نمو</h3><div class="pr">2000<small>جنيه</small></div><div class="for">لمشروع بيكبر وعنده أقسام</div>
-   <ul><li>حتى 100 منتج</li><li>أقسام وبحث بين المنتجات</li><li>رسالة تأكيد الطلب للعميل</li><li>3 تعديلات بعد التسليم</li></ul><a class="btn" href="#contact">اسأل عن نمو</a></div>
+   <ul><li>حتى 100 منتج</li><li>أقسام وبحث بين المنتجات</li><li>رسالة تأكيد الطلب للعميل</li><li>3 تعديلات بعد التسليم</li><li>عربي أو إنجليزي أو الاتنين</li><li>وضع فاتح وغامق</li></ul><a class="btn" href="#contact">اسأل عن نمو</a></div>
   <div class="tier"><h3>متكامل</h3><div class="pr">3500<small>جنيه</small></div><div class="for">لمتجر كبير أو أكتر من فرع</div>
-   <ul><li>أكتر من 100 منتج</li><li>صفحات إضافية (عن المشروع، الفروع)</li><li>مساعدة في ربط دومين خاص</li><li>تعديلات خلال 3 شهور</li></ul><a class="btn o" href="#contact">اسأل عن متكامل</a></div>
+   <ul><li>أكتر من 100 منتج</li><li>صفحات إضافية (عن المشروع، الفروع)</li><li>مساعدة في ربط دومين خاص</li><li>تعديلات خلال 3 شهور</li><li>عربي أو إنجليزي أو الاتنين</li><li>وضع فاتح وغامق</li></ul><a class="btn o" href="#contact">اسأل عن متكامل</a></div>
  </div>
  <p class="pnote">صيانة وتحديث شهري اختياري، السعر بنتفق عليه. الدومين والاستضافة المخصصة بتكلفتها الفعلية.</p>
 </div></section>
