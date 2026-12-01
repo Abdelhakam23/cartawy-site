@@ -446,6 +446,21 @@ details[open]::details-content{block-size:auto}
 .tq blockquote{font-size:17px;line-height:1.9;margin-bottom:14px}
 .tq figcaption b{display:block}.tq figcaption span{color:var(--mut);font-size:14px}
 @media(max-width:900px){.cl{grid-template-columns:1fr}.cl .big{grid-template-columns:1fr}.cl .ph{grid-template-rows:170px 170px}}
+
+/* stats */
+#stats{padding:70px 0}
+#stats .st{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+#stats .si{text-align:center;padding:0 18px;border-inline-start:1px solid rgba(241,235,223,.14)}
+#stats .si:first-child{border-inline-start:0}
+#stats .si b{display:block;font-family:"Aref Ruqaa","Cairo",serif;font-size:64px;font-weight:700;line-height:1;color:var(--t2);margin-bottom:12px}
+#stats .si h3{font-size:19px;color:var(--iv);margin:0 0 6px}
+#stats .si p{color:rgba(241,235,223,.66);font-size:14.5px;line-height:1.7;margin:0}
+@media(max-width:900px){
+#stats{padding:56px 0}
+#stats .st{grid-template-columns:1fr;gap:36px}
+#stats .si{border-inline-start:0;padding:0 8px}
+#stats .si b{font-size:52px}
+}
 </style>
 </head>
 <body>
@@ -622,6 +637,15 @@ details[open]::details-content{block-size:auto}
  </div>
 </div></section>
 
+
+<section class="dark" id="stats"><div class="wrap">
+ <div class="st">
+  <div class="si"><b data-n="1">1</b><h3>موقع لايف</h3><p>اتسلّم لأول عميل بمنتجاته وأسعاره</p></div>
+  <div class="si"><b data-n="5">5</b><h3>منتجات ببلاش</h3><p>في الصفحة التجريبية الأولى</p></div>
+  <div class="si"><b dir="ltr">24/7</b><h3>شغال دايمًا</h3><p>بيستقبل طلبات حتى وانت نايم</p></div>
+ </div>
+</div></section>
+
 <section id="prices"><div class="wrap">
  <div class="sh c"><span class="tag">أسعار مبدئية</span><h2>اختار اللي يناسب حجم شغلك</h2><p>دي أسعار مبدئية للتوضيح. السعر النهائي بنتفق عليه حسب حجم شغلك، ومن غير التزام لحد ما توافق.</p></div>
  <div class="tiers">
@@ -680,7 +704,7 @@ details[open]::details-content{block-size:auto}
  var d=document,h=d.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  h.classList.add('js');
  /* reveal */
- var sel='.hero>div,.sh,.about>div,.svc .card,.steps .step,.bento .bx,.tier,.who .wc,.cl>div,.faq>div,.cbox,.ba>.col,.band .in';
+ var sel='.hero>div,.sh,.about>div,.svc .card,.steps .step,.bento .bx,.tier,.who .wc,.cl>div,.faq>div,.cbox,.ba>.col,.band .in,#stats .si';
  var els=[].slice.call(d.querySelectorAll(sel));
  els.forEach(function(e,i){e.classList.add('rv');var sib=[].indexOf.call(e.parentNode.children,e);e.style.setProperty('--d',(Math.min(sib,5)*0.07)+'s')});
  function done(e){e.classList.add('shown');setTimeout(function(){e.classList.remove('rv','shown');e.style.removeProperty('--d')},1300)}
@@ -689,6 +713,18 @@ details[open]::details-content{block-size:auto}
   els.forEach(function(e){io.observe(e)});
   setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight){done(e);io.unobserve(e)}})},60);
  }else els.forEach(function(e){e.classList.remove('rv')});
+
+ /* stats count-up */
+ var nums=[].slice.call(d.querySelectorAll('#stats b[data-n]'));
+ function countUp(el){var n=+el.getAttribute('data-n'),t0=null,dur=1100;el.textContent='0';
+  function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);setTimeout(function(){el.textContent=n},1600)}
+ if(nums.length){
+  if('IntersectionObserver' in window&&!reduce){
+   var ioN=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){countUp(x.target);ioN.unobserve(x.target)}})},{threshold:.4});
+   nums.forEach(function(e){ioN.observe(e)});
+  }
+ }
  /* demo store */
  var site=d.querySelector('.site');
  if(site){
