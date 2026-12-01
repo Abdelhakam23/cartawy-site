@@ -452,16 +452,16 @@ details[open]::details-content{block-size:auto}
 .cl .f1{bottom:12px;inset-inline-start:6px;rotate:-5deg}
 .cl .f2{bottom:22px;inset-inline-end:6px;rotate:4deg}
 .cl .big:hover .f1{transform:translateY(-6px)}.cl .big:hover .f2{transform:translateY(-6px)}
-.cl .cf{display:grid;grid-template-columns:repeat(3,1fr) 1.4fr;gap:16px}
+.cl .cf{display:block}
 .cl .fc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:.25s}
 .cl .fc:hover{transform:translateY(-3px);box-shadow:0 22px 36px -26px rgba(18,55,42,.55)}
 .cl .fc b{font:700 40px/1 "Aref Ruqaa","Cormorant Garamond",serif;color:var(--t)}
 .cl .fc span{color:var(--mut);font-size:14.5px;line-height:1.6}
-.cl .next{padding:26px 26px;border-radius:22px}
+.cl .next{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 40px;border-radius:22px}.cl .next .nt{position:relative}.cl .next p{margin-bottom:0}.cl .next .btn{align-self:center}
 .cl .next h3{font-size:26px;margin-bottom:6px}
 .cl .next p{margin-bottom:16px}
-@media(max-width:900px){.cl .big{grid-template-columns:1fr}.cl .tx{padding:30px 24px}.cl .vis{padding:0 22px 64px}.cl .cf{grid-template-columns:repeat(3,1fr)}.cl .next{grid-column:1/-1}.cl .fl{width:24%}}
-@media(max-width:520px){.cl .cf{gap:10px}.cl .fc{padding:16px 12px;border-radius:18px}.cl .fc b{font-size:28px}.cl .fc span{font-size:12.5px}.cl .fl{width:27%;border-width:4px}.cl .vis{padding:0 14px 56px}.cl .f1{bottom:6px}.cl .f2{bottom:10px}}
+@media(max-width:900px){.cl .big{grid-template-columns:1fr}.cl .tx{padding:30px 24px}.cl .vis{padding:0 22px 64px}.cl .next{padding:28px 26px}.cl .fl{width:24%}}
+@media(max-width:520px){.cl .next{flex-direction:column;align-items:flex-start}.cl .next .btn{align-self:flex-start}.cl .fl{width:27%;border-width:4px}.cl .vis{padding:0 14px 56px}.cl .f1{bottom:6px}.cl .f2{bottom:10px}}
 
 .cl .ph{grid-template-rows:230px 230px}
 .tm[hidden]{display:none}
@@ -657,12 +657,9 @@ details[open]::details-content{block-size:auto}
    </div>
   </div>
   <div class="cf">
-   <div class="fc"><b>١٩</b><span>تصنيف منتجات بصور حقيقية</span></div>
-   <div class="fc"><b>PDF</b><span>الطلب بيوصل ملف جاهز للمطبعة</span></div>
-   <div class="fc"><b>٥</b><span>حسابات سوشيال مربوطة بالموقع</span></div>
    <div class="next">
-    <h3>مكانك هنا</h3>
-    <p>عندك براند؟ موقعك يكون الجاي.</p>
+    <div class="nt"><h3>مكانك هنا</h3>
+    <p>عندك براند؟ موقعك يكون الجاي.</p></div>
     <a class="btn" href="https://wa.me/201501571866"><svg><use href="#wa"/></svg>كلمنا على واتساب</a>
    </div>
   </div>
